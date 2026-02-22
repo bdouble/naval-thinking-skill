@@ -1,0 +1,12 @@
+{
+  "name": "naval-thinking",
+  "description": "Applies Naval Ravikant's frameworks for wealth creation, leverage analysis, decision-making, and life design",
+  "version": "1.0.0",
+  "author": {
+    "name": "Brian Benitez"
+  },
+  "homepage": "https://github.com/bdouble/naval-thinking-skill",
+  "repository": "https://github.com/bdouble/naval-thinking-skill",
+  "license": "MIT",
+  "keywords": ["naval", "thinking", "decision-making", "wealth", "leverage", "life-design"]
+}

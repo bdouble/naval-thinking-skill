@@ -1,6 +1,6 @@
 # Naval Thinking Skill for Claude Code
 
-A Claude Code skill that applies Naval Ravikant's frameworks for wealth creation, leverage analysis, decision-making, and life design.
+A Claude Code plugin that applies Naval Ravikant's frameworks for wealth creation, leverage analysis, decision-making, and life design.
 
 Distilled from *The Almanack of Naval Ravikant*, podcast appearances, and tweetstorms.
 
@@ -17,20 +17,64 @@ When activated, Claude adopts Naval's thinking style to help you:
 
 ## Installation
 
-Copy the skill into your Claude Code skills directory:
+### Option 1: Install from Marketplace (Recommended)
 
-```bash
-# Clone the repo
-git clone https://github.com/bdouble/naval-thinking-skill.git
+Add the marketplace and install the plugin from within Claude Code:
 
-# Copy into your Claude Code skills directory
-cp -r naval-thinking-skill ~/.claude/skills/naval-thinking
+```
+/plugin marketplace add bdouble/naval-thinking-skill
+/plugin install naval-thinking@naval-thinking
 ```
 
-Or, if you keep skills in a project-level `.claude/skills/` directory:
+To update later:
+
+```
+/plugin marketplace update
+```
+
+### Option 2: Install from GitHub directly
+
+You can also install the plugin directly using the GitHub repository:
+
+```
+/plugin install --source github bdouble/naval-thinking-skill
+```
+
+### Option 3: Install from local clone
+
+Clone the repo and add it as a local plugin:
 
 ```bash
-cp -r naval-thinking-skill .claude/skills/naval-thinking
+git clone https://github.com/bdouble/naval-thinking-skill.git
+```
+
+Then from within Claude Code:
+
+```
+/plugin install --source local ./naval-thinking-skill
+```
+
+### Option 4: Manual installation (Claude Desktop or zip file)
+
+If you're using the Claude Desktop app or prefer manual installation:
+
+1. **Download** the repository as a zip file from [GitHub](https://github.com/bdouble/naval-thinking-skill/archive/refs/heads/main.zip)
+2. **Unzip** the archive
+3. **Copy** the contents into your Claude skills directory:
+
+```bash
+# Create the skills directory if it doesn't exist
+mkdir -p ~/.claude/skills/naval-thinking
+
+# Copy the skill files
+cp -r naval-thinking-skill-main/skills/naval-thinking/* ~/.claude/skills/naval-thinking/
+```
+
+Or for project-level installation:
+
+```bash
+mkdir -p .claude/skills/naval-thinking
+cp -r naval-thinking-skill-main/skills/naval-thinking/* .claude/skills/naval-thinking/
 ```
 
 ## Usage
@@ -64,15 +108,22 @@ I feel stuck. What would Naval say about my situation?
 ## File Structure
 
 ```
-naval-thinking/
-├── SKILL.md                          # Core framework (loaded on activation)
-└── references/
-    ├── decision-protocol.md          # 10-step decision protocol with examples
-    ├── leverage-analysis.md          # 4-tier leverage hierarchy and analysis template
-    ├── wealth-creation.md            # Wealth equation, four pillars, income ladder
-    ├── specific-knowledge.md         # Finding and monetizing your unique edge
-    ├── happiness-peace.md            # Happiness equation, peace hierarchy, life design
-    └── mental-models.md              # Reasoning models (inversion, evolution, etc.)
+naval-thinking-skill/
+├── .claude-plugin/
+│   ├── plugin.json                       # Plugin manifest
+│   └── marketplace.json                  # Marketplace catalog
+├── skills/
+│   └── naval-thinking/
+│       ├── SKILL.md                      # Core framework (loaded on activation)
+│       └── references/
+│           ├── decision-protocol.md      # 10-step decision protocol with examples
+│           ├── leverage-analysis.md      # 4-tier leverage hierarchy and analysis template
+│           ├── wealth-creation.md        # Wealth equation, four pillars, income ladder
+│           ├── specific-knowledge.md     # Finding and monetizing your unique edge
+│           ├── happiness-peace.md        # Happiness equation, peace hierarchy, life design
+│           └── mental-models.md          # Reasoning models (inversion, evolution, etc.)
+├── LICENSE
+└── README.md
 ```
 
 The main `SKILL.md` is loaded on every activation. Reference files are loaded on-demand based on the conversation topic, keeping context focused.
@@ -99,6 +150,12 @@ When active, Claude will:
 - Challenge with **contrarian** questions -- "What would you do if everyone else was wrong?"
 - Stay **compressed** -- maximum insight per word, no filler
 - Give **decisive recommendations** -- not a menu of options
+
+## Inspired By
+
+This plugin is inspired by the thinking and writings of [Naval Ravikant](https://x.com/naval). Frameworks are distilled from *The Almanack of Naval Ravikant*, podcast appearances, and tweetstorms.
+
+Learn more at [navalmanack.com](https://www.navalmanack.com).
 
 ## License
 
